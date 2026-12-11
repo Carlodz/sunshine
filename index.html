@@ -22,6 +22,23 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 .hero-img{display:none!important}
 .bgimg{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:50% 18%;background-repeat:no-repeat;opacity:0;transition:opacity .7s}
 body[data-app=tr] .bgimg.t,body[data-app=anime] .bgimg.a{opacity:1}
+@media (hover:hover) and (pointer:fine){
+html,body,.panel{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffc2c7'/%3E%3Cstop%20offset='1'%20stop-color='%23ff4655'/%3E%3C/linearGradient%3E%3Cfilter%20id='s'%20x='-30%'%20y='-30%'%20width='160%'%20height='160%'%3E%3CfeDropShadow%20dx='0'%20dy='1.5'%20stdDeviation='1.6'%20flood-color='%23ff4655'%20flood-opacity='.75'/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20filter='url(%23s)'%20d='M5%203%20L5%2024.5%20L10.6%2019.2%20L14.6%2028.2%20L18.4%2026.5%20L14.4%2017.8%20L22.2%2017.8%20Z'%20fill='url(%23g)'%20stroke='white'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+a,button,summary,.install,[role=button],.rail button,.seg button,.appsw button,.links a{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%3E%3Cdefs%3E%3Cfilter%20id='s'%20x='-40%'%20y='-40%'%20width='180%'%20height='180%'%3E%3CfeDropShadow%20dx='0'%20dy='0'%20stdDeviation='2.2'%20flood-color='%23ff4655'%20flood-opacity='.9'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20filter='url(%23s)'%3E%3Ccircle%20cx='20'%20cy='20'%20r='11'%20fill='%23ff4655'%20fill-opacity='.18'%20stroke='white'%20stroke-width='2'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='3.6'%20fill='%23ffc2c7'%20stroke='white'%20stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") 20 20,pointer}
+body[data-app=anime] html,body[data-app=anime] body,body[data-app=anime] .panel{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23bff5f0'/%3E%3Cstop%20offset='1'%20stop-color='%230ac8b9'/%3E%3C/linearGradient%3E%3Cfilter%20id='s'%20x='-30%'%20y='-30%'%20width='160%'%20height='160%'%3E%3CfeDropShadow%20dx='0'%20dy='1.5'%20stdDeviation='1.6'%20flood-color='%230ac8b9'%20flood-opacity='.75'/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20filter='url(%23s)'%20d='M5%203%20L5%2024.5%20L10.6%2019.2%20L14.6%2028.2%20L18.4%2026.5%20L14.4%2017.8%20L22.2%2017.8%20Z'%20fill='url(%23g)'%20stroke='white'%20stroke-width='1.6'%20stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+body[data-app=anime] a,body[data-app=anime] button,body[data-app=anime] summary,body[data-app=anime] .install,body[data-app=anime] [role=button],body[data-app=anime] .rail button,body[data-app=anime] .seg button,body[data-app=anime] .appsw button,body[data-app=anime] .links a{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%3E%3Cdefs%3E%3Cfilter%20id='s'%20x='-40%'%20y='-40%'%20width='180%'%20height='180%'%3E%3CfeDropShadow%20dx='0'%20dy='0'%20stdDeviation='2.2'%20flood-color='%230ac8b9'%20flood-opacity='.9'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20filter='url(%23s)'%3E%3Ccircle%20cx='20'%20cy='20'%20r='11'%20fill='%230ac8b9'%20fill-opacity='.18'%20stroke='white'%20stroke-width='2'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='3.6'%20fill='%23bff5f0'%20stroke='white'%20stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") 20 20,pointer}
+}
+
+.panel[data-p=community] .dc{margin:auto}
+.cm{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);text-align:start}
+.cmt{font-size:1rem;color:var(--ink)}
+.cm input,.cm textarea{width:100%;font:500 .95rem 'Tajawal',sans-serif;color:var(--ink);background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:0;resize:none;transition:border-color .2s,box-shadow .2s}
+.cm input::placeholder,.cm textarea::placeholder{color:var(--soft)}
+.cm input:focus,.cm textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.cm button{--c:12px;clip-path:var(--cp);border:0;cursor:pointer;padding:12px 18px;font:800 1rem 'Tajawal',sans-serif;color:#fff;background:var(--ac);transition:filter .2s,opacity .2s}
+body[data-app=anime] .cm button{color:#021012}
+.cm button:hover{filter:brightness(1.12)}.cm button:disabled{opacity:.55;cursor:wait}
+.cm small{min-height:1.2em;color:var(--soft);font-size:.85rem}.cm small.ok{color:#23a55a}.cm small.er{color:#ff6b78}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes dn{from{opacity:0;transform:translateY(-24px)}}
 a{color:inherit}.ic{flex:none}
@@ -55,7 +72,7 @@ body[data-app=anime] .appsw button.on{color:#021012}
 @media (max-width:820px){.panel.two.on{grid-template-columns:1fr;gap:6px}}
 /* hero */
 .hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 8px}
-.icon{width:104px;height:104px;border-radius:24px;object-fit:cover;box-shadow:0 0 0 2px var(--ac),10px 10px 0 -2px color-mix(in srgb,var(--ac) 35%,transparent)}
+.icon{width:104px;height:104px;object-fit:contain;background:none;box-shadow:none;border:0;border-radius:0}
 .tags,.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 10px}
 .tags span,.chips span{--c:7px;clip-path:var(--cp);display:inline-flex;align-items:center;gap:6px;padding:4px 13px;font-size:.82rem;font-weight:800;background:var(--g);box-shadow:inset 3px 0 0 var(--ac);color:var(--ink)}
 .tags .ic,.chips .ic{color:var(--ac)}
@@ -248,7 +265,14 @@ footer{flex:none;position:relative;z-index:1;display:flex;flex-direction:column;
     <b class="dname" id="dName">مجتمع Sunshine</b>
     <div class="dstats"><span><i class="dot on"></i><b id="dOn">—</b> متصل</span><span><i class="dot"></i><b id="dMem">—</b> عضو</span></div>
     <small class="dsub">اسأل، اقترح، وتابع كل جديد.</small>
-    <a href="https://discord.gg/UK42zGRrpH" target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>انضم إلى السيرفر</a>
+    <a href="https://discord.gg/B74b3e9CgV" target="_blank" rel="noopener"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>انضم إلى السيرفر</a>
+    <form class="cm" id="cmForm" autocomplete="off">
+      <b class="cmt">اترك تعليقك</b>
+      <input id="cmName" type="text" maxlength="40" placeholder="اسمك (اختياري)">
+      <textarea id="cmText" maxlength="500" rows="3" placeholder="اكتب تعليقك هنا..." required></textarea>
+      <button type="submit" id="cmBtn">إرسال التعليق</button>
+      <small id="cmMsg" role="status" aria-live="polite"></small>
+    </form>
   </div>
 
   </section>
@@ -278,7 +302,7 @@ render();})();
 </script>
 <script>
 (function(){var f=function(n){try{return Number(n).toLocaleString('en')}catch(e){return n}};
-fetch('https://discord.com/api/v10/invites/UK42zGRrpH?with_counts=true').then(function(r){return r.json()}).then(function(d){
+fetch('https://discord.com/api/v10/invites/B74b3e9CgV?with_counts=true').then(function(r){return r.json()}).then(function(d){
 if(d.approximate_member_count!=null)document.getElementById('dMem').textContent=f(d.approximate_member_count);
 if(d.approximate_presence_count!=null)document.getElementById('dOn').textContent=f(d.approximate_presence_count);
 if(d.guild){if(d.guild.name)document.getElementById('dName').textContent=d.guild.name;
@@ -369,6 +393,24 @@ document.addEventListener('pointerdown',function(e){ring(e.clientX,e.clientY,20,
 <script>
 (function(){var im=document.querySelectorAll('img.hero-img'),ov='linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82)),';
 [['t',im[0]],['a',im[1]||im[0]]].forEach(function(p){if(!p[1])return;var d=document.createElement('div');d.className='bgimg '+p[0];d.style.backgroundImage=ov+'url("'+p[1].getAttribute('src')+'")';document.body.insertBefore(d,document.body.firstChild)})})();
+</script>
+<script>
+(function(){
+/* ضع هنا رابط Webhook ديال قناة الديسكورد (Server Settings → Integrations → Webhooks) */
+var WEBHOOK='';
+var f=document.getElementById('cmForm'),n=document.getElementById('cmName'),t=document.getElementById('cmText'),b=document.getElementById('cmBtn'),m=document.getElementById('cmMsg');
+function say(x,c){m.textContent=x;m.className=c||''}
+f.addEventListener('submit',function(e){e.preventDefault();
+var txt=t.value.trim().slice(0,500),nm=n.value.trim().slice(0,40)||'زائر';
+if(!txt){say('اكتب تعليقك أولاً','er');return}
+if(!WEBHOOK){say('التعليقات غير مفعّلة بعد','er');return}
+try{var l=+localStorage.getItem('cm_t')||0;if(Date.now()-l<30000){say('انتظر قليلاً قبل إرسال تعليق آخر','er');return}}catch(x){}
+b.disabled=true;say('جارٍ الإرسال...');
+fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'SUNSHINE · تعليقات الموقع',allowed_mentions:{parse:[]},embeds:[{title:'💬 تعليق جديد',description:txt,color:16729685,author:{name:nm},footer:{text:'من موقع SUNSHINE'},timestamp:new Date().toISOString()}]})})
+.then(function(r){if(!r.ok)throw 0;t.value='';try{localStorage.setItem('cm_t',Date.now())}catch(x){}say('تم إرسال تعليقك، شكراً لك ✅','ok')})
+.catch(function(){say('تعذّر الإرسال، حاول لاحقاً','er')})
+.then(function(){b.disabled=false})});
+})();
 </script>
 </body>
 </html>
