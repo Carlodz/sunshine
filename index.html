@@ -404,8 +404,8 @@ document.addEventListener('pointerdown',function(e){ring(e.clientX,e.clientY,20,
 </script>
 <script>
 (function(){
-/* رابط قاعدة بيانات Firebase Realtime Database (بدون / في الآخر)، مثال: https://sunshine-comments-default-rtdb.firebaseio.com */
-var DB='';
+/* Firebase Firestore (مفتاح الويب عمومي وآمن، الحماية كتكون من Rules) */
+var PID='play-on-7438d',KEY='AIzaSyD9fXA8B39fUHzvNHQRZRuE3b_Qv_WxyQU',DB=true,FS='https://firestore.googleapis.com/v1/projects/'+PID+'/databases/(default)/documents';
 /* اختياري: رابط Webhook ديال الديسكورد باش توصلك نسخة من كل تعليق */
 var WEBHOOK='https://discord.com/api/webhooks/1580995516630835210/qLUNtt65AGqA0OdizATjeJfti0gagCY_Aml2Ri78nXZknFdTwQX8D9nCne7nXCbq-ske';
 var f=document.getElementById('cmForm'),n=document.getElementById('cmName'),t=document.getElementById('cmText'),b=document.getElementById('cmBtn'),m=document.getElementById('cmMsg'),L=document.getElementById('cmList'),C=document.getElementById('cmCount');
@@ -417,8 +417,8 @@ if(!list.length){var e=document.createElement('div');e.className='cme';e.textCon
 list.forEach(function(c){L.appendChild(item(c))})}
 function load(){
 if(!DB){L.innerHTML='<div class="cme">عرض التعليقات غير مفعّل بعد</div>';return}
-fetch(DB+'/comments.json?orderBy="$key"&limitToLast=50',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-var a=[];for(var k in (d||{}))a.push(d[k]);a.sort(function(x,y){return (y.t||0)-(x.t||0)});render(a)})
+fetch(FS+':runQuery?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({structuredQuery:{from:[{collectionId:'comments'}],orderBy:[{field:{fieldPath:'t'},direction:'DESCENDING'}],limit:50}})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+var a=[];(d||[]).forEach(function(x){if(!x.document)return;var q=x.document.fields||{};a.push({n:(q.n||{}).stringValue,m:(q.m||{}).stringValue,t:+((q.t||{}).integerValue||0)})});render(a)})
 .catch(function(){L.innerHTML='<div class="cme">تعذّر تحميل التعليقات</div>'})}
 f.addEventListener('submit',function(e){e.preventDefault();
 var txt=t.value.trim().slice(0,500),nm=n.value.trim().slice(0,40)||'زائر';
@@ -427,7 +427,7 @@ if(!DB&&!WEBHOOK){say('التعليقات غير مفعّلة بعد','er');retu
 try{var l=+localStorage.getItem('cm_t')||0;if(Date.now()-l<30000){say('انتظر قليلاً قبل إرسال تعليق آخر','er');return}}catch(x){}
 b.disabled=true;say('جارٍ الإرسال...');
 var c={n:nm,m:txt,t:Date.now()},jobs=[];
-if(DB)jobs.push(fetch(DB+'/comments.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)}).then(function(r){if(!r.ok)throw 0}));
+if(DB)jobs.push(fetch(FS+'/comments?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{n:{stringValue:c.n},m:{stringValue:c.m},t:{integerValue:String(c.t)}}})}).then(function(r){if(!r.ok)throw 0}));
 if(WEBHOOK)jobs.push(fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'SUNSHINE · تعليقات الموقع',allowed_mentions:{parse:[]},embeds:[{title:'💬 تعليق جديد',description:txt,color:16729685,author:{name:nm},fields:[{name:'👤 المرسل',value:nm,inline:true}],footer:{text:'من موقع SUNSHINE'},timestamp:new Date().toISOString()}]})}).then(function(r){if(!r.ok)throw 0}));
 Promise.all(jobs).then(function(){t.value='';try{localStorage.setItem('cm_t',Date.now())}catch(x){}say(WEBHOOK?'تم الإرسال إلى ديسكورد ✅':'تم نشر تعليقك، شكراً لك ✅','ok');if(DB)load()})
 .catch(function(){say('تعذّر الإرسال، حاول لاحقاً','er')})
