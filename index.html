@@ -39,6 +39,13 @@ body[data-app=anime] a,body[data-app=anime] button,body[data-app=anime] summary,
 body[data-app=anime] .cm button{color:#021012}
 .cm button:hover{filter:brightness(1.12)}.cm button:disabled{opacity:.55;cursor:wait}
 .cm small{min-height:1.2em;color:var(--soft);font-size:.85rem}.cm small.ok{color:#23a55a}.cm small.er{color:#ff6b78}
+
+.cml{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px;max-height:300px;overflow-y:auto;text-align:start;scrollbar-width:thin}
+.cmi{padding:10px 12px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-inline-start:3px solid var(--ac);border-radius:8px;animation:up .4s both}
+.cmi b{display:block;font-size:.9rem;color:var(--ac2)}
+.cmi time{font-size:.72rem;color:var(--soft);margin-inline-start:8px;font-weight:500}
+.cmi p{margin:2px 0 0;font-size:.95rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.cme{color:var(--soft);font-size:.88rem;text-align:center;padding:8px 0}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes dn{from{opacity:0;transform:translateY(-24px)}}
 a{color:inherit}.ic{flex:none}
@@ -68,7 +75,7 @@ body[data-app=anime] .appsw button.on{color:#021012}
 .panel.on{display:block;animation:up .5s both}
 .panel.two.on{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-content:start}
 .panel.narrow.on{max-width:760px;width:100%;margin:0 auto}
-.panel[data-p=community].on{display:flex;align-items:center}
+.panel[data-p=community].on{display:flex;align-items:flex-start}
 @media (max-width:820px){.panel.two.on{grid-template-columns:1fr;gap:6px}}
 /* hero */
 .hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 8px}
@@ -273,6 +280,7 @@ footer{flex:none;position:relative;z-index:1;display:flex;flex-direction:column;
       <button type="submit" id="cmBtn">إرسال التعليق</button>
       <small id="cmMsg" role="status" aria-live="polite"></small>
     </form>
+    <div class="cm"><b class="cmt">التعليقات <span id="cmCount"></span></b><div class="cml" id="cmList"><div class="cme">جارٍ تحميل التعليقات...</div></div></div>
   </div>
 
   </section>
@@ -396,20 +404,35 @@ document.addEventListener('pointerdown',function(e){ring(e.clientX,e.clientY,20,
 </script>
 <script>
 (function(){
-/* ضع هنا رابط Webhook ديال قناة الديسكورد (Server Settings → Integrations → Webhooks) */
+/* رابط قاعدة بيانات Firebase Realtime Database (بدون / في الآخر)، مثال: https://sunshine-comments-default-rtdb.firebaseio.com */
+var DB='';
+/* اختياري: رابط Webhook ديال الديسكورد باش توصلك نسخة من كل تعليق */
 var WEBHOOK='';
-var f=document.getElementById('cmForm'),n=document.getElementById('cmName'),t=document.getElementById('cmText'),b=document.getElementById('cmBtn'),m=document.getElementById('cmMsg');
+var f=document.getElementById('cmForm'),n=document.getElementById('cmName'),t=document.getElementById('cmText'),b=document.getElementById('cmBtn'),m=document.getElementById('cmMsg'),L=document.getElementById('cmList'),C=document.getElementById('cmCount');
 function say(x,c){m.textContent=x;m.className=c||''}
+function ago(ts){var d=(Date.now()-ts)/1000;if(d<60)return 'الآن';if(d<3600)return 'منذ '+Math.floor(d/60)+' د';if(d<86400)return 'منذ '+Math.floor(d/3600)+' س';return new Date(ts).toLocaleDateString('ar')}
+function item(c){var e=document.createElement('div');e.className='cmi';var h=document.createElement('b');h.textContent=c.n||'زائر';var tm=document.createElement('time');tm.textContent=ago(c.t||Date.now());h.appendChild(tm);var p=document.createElement('p');p.textContent=c.m||'';e.appendChild(h);e.appendChild(p);return e}
+function render(list){L.textContent='';C.textContent=list.length?'('+list.length+')':'';
+if(!list.length){var e=document.createElement('div');e.className='cme';e.textContent='لا توجد تعليقات بعد. كن أول من يعلّق!';L.appendChild(e);return}
+list.forEach(function(c){L.appendChild(item(c))})}
+function load(){
+if(!DB){L.innerHTML='<div class="cme">عرض التعليقات غير مفعّل بعد</div>';return}
+fetch(DB+'/comments.json?orderBy="$key"&limitToLast=50',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+var a=[];for(var k in (d||{}))a.push(d[k]);a.sort(function(x,y){return (y.t||0)-(x.t||0)});render(a)})
+.catch(function(){L.innerHTML='<div class="cme">تعذّر تحميل التعليقات</div>'})}
 f.addEventListener('submit',function(e){e.preventDefault();
 var txt=t.value.trim().slice(0,500),nm=n.value.trim().slice(0,40)||'زائر';
 if(!txt){say('اكتب تعليقك أولاً','er');return}
-if(!WEBHOOK){say('التعليقات غير مفعّلة بعد','er');return}
+if(!DB&&!WEBHOOK){say('التعليقات غير مفعّلة بعد','er');return}
 try{var l=+localStorage.getItem('cm_t')||0;if(Date.now()-l<30000){say('انتظر قليلاً قبل إرسال تعليق آخر','er');return}}catch(x){}
 b.disabled=true;say('جارٍ الإرسال...');
-fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'SUNSHINE · تعليقات الموقع',allowed_mentions:{parse:[]},embeds:[{title:'💬 تعليق جديد',description:txt,color:16729685,author:{name:nm},footer:{text:'من موقع SUNSHINE'},timestamp:new Date().toISOString()}]})})
-.then(function(r){if(!r.ok)throw 0;t.value='';try{localStorage.setItem('cm_t',Date.now())}catch(x){}say('تم إرسال تعليقك، شكراً لك ✅','ok')})
+var c={n:nm,m:txt,t:Date.now()},jobs=[];
+if(DB)jobs.push(fetch(DB+'/comments.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)}).then(function(r){if(!r.ok)throw 0}));
+if(WEBHOOK)jobs.push(fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'SUNSHINE · تعليقات الموقع',allowed_mentions:{parse:[]},embeds:[{title:'💬 تعليق جديد',description:txt,color:16729685,author:{name:nm},footer:{text:'من موقع SUNSHINE'},timestamp:new Date().toISOString()}]})}).then(function(r){if(!r.ok)throw 0}));
+Promise.all(jobs).then(function(){t.value='';try{localStorage.setItem('cm_t',Date.now())}catch(x){}say('تم نشر تعليقك، شكراً لك ✅','ok');if(DB)load()})
 .catch(function(){say('تعذّر الإرسال، حاول لاحقاً','er')})
 .then(function(){b.disabled=false})});
+load();setInterval(function(){if(!document.hidden)load()},30000);
 })();
 </script>
 </body>
