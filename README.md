@@ -1,16 +1,14 @@
-# Sunshine
+# Sunshine – موقع المسلسلات
 
-صفحة تحميل تطبيق Sunshine (HTML ثابت، تشتغل على GitHub Pages).
+في `index.html` فـ أول السكريبت:
 
-## الملفات
-- `index.html` — الصفحة
-- `SUNSHINE.apk` — ملف التطبيق (زر «تثبيت» كيحمّل هاد الملف)
+    var API_KEY = "مفتاح Google Drive API";
+    var ROOT_ID = "ID المجلد الرئيسي";
 
-## النشر على GitHub Pages
-1. دير repository جديد (Public) فـ GitHub.
-2. ارفع الملفات كاملين (index.html, SUNSHINE.apk, .nojekyll).
-3. Settings ← Pages ← Source: `Deploy from a branch` ← Branch: `main` / `(root)` ← Save.
-4. من بعد دقيقة، الموقع غيبان على: `https://USERNAME.github.io/REPO/`
+المجلد الرئيسي فيه مجلد لكل مسلسل، وداخلو:
+- بوستر png
+- ملف txt (السطر الأول: rating: 8.7 والباقي القصة)
+- الحلقات: حلقة 1، حلقة 2 ...
+  (اختياري: الحلقة مجلد فيه ملفات 1080 و720 و480 و320 باش تظهر أزرار الجودات)
 
-## تحديث التطبيق
-بدّل `SUNSHINE.apk` بالنسخة الجديدة بنفس السمية وارفعها.
+شارك المجلدات "أي شخص لديه الرابط"، وارفع الملفات على GitHub Pages (نفس طريقة Sunshine القديمة).
